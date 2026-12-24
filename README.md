@@ -7,8 +7,6 @@ A lightweight, **zero-database Windows desktop music tag & synced LRC editor** b
 > ⚡ **Don't want to mess with Python or `.py` files?**
 > Skip all setup and head straight to the **[Releases (V1.0.0)](https://github.com/Pokemonarmy360/TagForge/releases/tag/V1.0.0)** page to download the standalone **`TagForge`** build — ready to use right out of the box!
 
-> 🚀 **Tag along & stay tuned!** Built milestone by milestone as a pure, focused companion to **EQ Player** — **star** or **watch** this repo to follow future updates!
-
 ---
 
 ## 🎯 Project Goal
