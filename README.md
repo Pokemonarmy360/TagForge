@@ -3,7 +3,7 @@
 A lightweight, **zero-database Windows desktop music tag & synced LRC editor** built with **PySide6 (Qt6)**, **`mutagen`**, and **`Pillow`** — designed as the official companion tag editor for **[EQ Player](https://github.com/Pokemonarmy360/EQ-Player)**. Edit metadata, multi-role artwork (**Song, Album, Artist, Composer**), custom raw tags, and **millisecond-precise synced `.lrc` lyrics** across **FLAC, MP3, M4A/MP4/ALAC, OGG Vorbis, Opus, WAV, AIFF, WavPack, and APE** without ever decoding or re-encoding your audio stream.
 
 > ⚡ **Don't want to mess with Python or `.py` files?**
-> Skip all setup and head straight to the **[Releases (V1.0.0)](https://github.com/Pokemonarmy360/TagForge/releases/tag/v1.0.0)** page to download the standalone **`TagForge`** build — ready to use right out of the box!
+> Skip all setup and head straight to the **[Releases (V1.0.0)](https://github.com/Pokemonarmy360/TagForge/releases/tag/V1.0.0)** page to download the standalone **`TagForge`** build — ready to use right out of the box!
 
 > 🚀 **Tag along & stay tuned!** Built milestone by milestone as a pure, focused companion to **EQ Player** — **star** or **watch** this repo to follow future updates!
 
@@ -51,7 +51,8 @@ This is an independent, **solo-created open-source project** built by [@Pokemona
 | [`V1.0.0/core/models.py`](V1.0.0/core/models.py) | Shared dataclasses (`TrackData`, `ArtworkData`, `TechInfo`) &amp; standard ID3/FLAC picture type mappings |
 | [`V1.0.0/tests/test_core.py`](V1.0.0/tests/test_core.py) | Automated unit tests for LRC parsing/shifting/validation, filename recognition &amp; security guards |
 | [`V1.0.0/requirements.txt`](V1.0.0/requirements.txt) | Python dependencies (`PySide6`, `mutagen`, `Pillow`) |
-| [`V1.0.0/build_v1.ps1`](V1.0.0/build_v1.ps1) | Clean PyInstaller `--onedir --noupx` build script with `icon.ico` &amp; SHA-256 checksum output |
+| [`V1.0.0/version_info.txt`](V1.0.0/version_info.txt) | Windows executable metadata (`1.0.0.0`) |
+| [`V1.0.0/build_v1.ps1`](V1.0.0/build_v1.ps1) | Clean PyInstaller `--onedir --noupx` build script with `icon.ico`, `version_info.txt` &amp; SHA-256 checksum output |
 | `V1.0.0/icon.ico` / `icon.png` | Ultra-minimalist black squircle companion icon matching **EQ Player** *(download/include locally before building)* |
 
 </details>
@@ -78,7 +79,7 @@ This is an independent, **solo-created open-source project** built by [@Pokemona
 - **Security Hardening (`V1.0.0/core/security.py`):** Strict TLS 1.2+, HTTPS-only domain allowlist validated on redirects, hard JSON/LRC/image size caps, 64 MP Pillow pixel-bomb protection, path-traversal/symlink guards, and control-character sanitization.
 
 #### How to Install / Run v1.0.0
-- **Option 1 — Windows `.exe`:** Download from **[GitHub Releases (`v1.0.0`)](https://github.com/Pokemonarmy360/TagForge/releases/tag/v1.0.0)** *(no Python required)*.
+- **Option 1 — Windows `.exe`:** Download from **[GitHub Releases (`V1.0.0`)](https://github.com/Pokemonarmy360/TagForge/releases/tag/V1.0.0)** *(no Python required)*.
 - **Option 2 — Run from Python Source:**
   *(Keep all files inside `V1.0.0/` together in the same folder.)*
 ```powershell
