@@ -5,7 +5,7 @@
 A lightweight, **zero-database Windows desktop music tag & synced LRC editor** built with **PySide6 (Qt6)**, **`mutagen`**, and **`Pillow`** — designed as the official companion tag editor for **[EQ Player](https://github.com/Pokemonarmy360/EQ-Player)**. Edit metadata, multi-role artwork (**Song, Album, Artist, Composer**), custom raw tags, and **millisecond-precise synced `.lrc` lyrics** across **FLAC, MP3, M4A/MP4/ALAC, OGG Vorbis, Opus, WAV, AIFF, WavPack, and APE** without ever decoding or re-encoding your audio stream.
 
 > ⚡ **Don't want to mess with Python or `.py` files?**
-> Skip all setup and head straight to the **[Releases (V1.0.0)](https://github.com/Pokemonarmy360/TagForge/releases/tag/V1.0.0)** page to download the standalone **`TagForge`** build — ready to use right out of the box!
+> Skip all setup and head straight to the **[Releases (V1.0.1)](https://github.com/Pokemonarmy360/TagForge/releases/tag/V1.0.1)** page to download the standalone **`TagForge`** build — ready to use right out of the box!
 
 ---
 
@@ -17,15 +17,16 @@ This is an independent, **solo-created open-source project** built by [@Pokemona
 
 ---
 
-## ✨ Key Features (v1.0.0)
+## ✨ Key Features (v1.0.1)
 
-- **🔒 Lossless, Atomic Tag Engine (`core/tagger.py`):** Edits **only** metadata blocks/frames/atoms via **`mutagen`** — audio frames are never re-encoded. Writes safely to a temp file, flushes with `fsync()`, verifies **FLAC `STREAMINFO` MD5** integrity, and swaps atomically with `os.replace()`. Supports **Save (In Place)** and **Export As…** across **FLAC, MP3 (ID3v2.3/2.4), M4A/MP4/ALAC, OGG Vorbis, Opus, WAV, AIFF, WavPack, and APE**.
+- **🔒 Lossless, Atomic Tag Engine (`core/tagger.py`):** Edits **only** metadata blocks/frames/atoms via **`mutagen`** — audio frames are never re-encoded. Writes safely to a temp file, flushes with `fsync()`, verifies **FLAC `STREAMINFO` MD5** integrity, and swaps atomically with `os.replace()`. Supports **Save (In Place)** and **Export As…** across **FLAC, MP3 (ID3v2.3/2.4), M4A/MP4/ALAC, OGG Vorbis, Opus, WAV (`RIFF id3` chunk), AIFF (`IFF ID3` chunk), WavPack, and APE**.
 - **🧠 Smart Filename Recognition (`core/parser.py`):** Automatically parses industry-standard filenames (e.g., `IBDY - Who's Ready for Tomorrow.flac`, `01 - Artist - Title.flac`, `1-04. Simon & Garfunkel - The Sound of Silence.flac`) to fill blank **Title**, **Artist**, **Track #**, and **Disc #** fields without ever overwriting real embedded tags or breaking `&` / `,`.
 - **🌐 iTunes-First Multi-Source Online Lookup (`core/lookup.py`):** Free, no-API-key dropdown selectors for every lookup:
   - **Fetch Details** *(in the metadata panel)*: `Auto (iTunes → Deezer → MusicBrainz)` — fills **only empty fields** (title, artist, album, album artist, composer, genre, year/date, track/disc totals, BPM, label, ISRC).
   - **Artwork** (`Song`, `Album`, `Artist`, `Composer`): `iTunes` → `Deezer` → `Cover Art Archive` / `Wikipedia` / `MusicBrainz + Wikimedia`.
   - **Lyrics**: `LRCLIB (Exact Synced)` → `LRCLIB (Search Synced)` → `lyrics.ovh (Plain)` → `LRCLIB (Plain Only)`.
 - **🎤 Dual-Panel Lyrics & LRC Studio (`core/lrc.py` + `app.py`):** Draggable split view pairing a **copy-pasteable Raw LRC editor** (left) with **live Editable Timeline Rows** (right). Includes built-in **Play / Pause** preview player (`QtMultimedia`), **40 Hz millisecond seek bar (`mm:ss.xxx`)**, **live theme-colored active row highlight + auto-scroll**, **`Stamp Row`**, per-line **`-0.5 / -0.1 / +0.1 / +0.5`** nudge buttons, global offset shifter (baked into lines), `Auto Headers`, `Strip Timestamps`, `Validate LRC`, `Sort by Time`, and `.lrc` import/export.
+- **↩️ Revert to Original Controls (`app.py`):** Dedicated **Revert to Original** buttons in all three editing panels — **Metadata / Tags**, **Artwork (`Song`, `Album`, `Artist`, `Composer`)**, and **Lyrics / LRC Studio** — restore the exact embedded values loaded from the file (and refresh automatically after an in-place save).
 - **🖼️ Multi-Role Artwork Manager & Adaptive Themes (`theme.py`):** Rounded/circular dashed drag-and-drop preview with **EQ Player-style color-coded status pill badges** (`Searching…`, `Failed`, `From iTunes`, `Embedded`, `New Local Image`) and **5 themes** tucked neatly under the **`⚙` Settings** menu (**Black Glass**, **White Glass**, **Black Neon Green**, **Black Neon Orange**, **Low Performance**) with cover-adaptive accents.
 - **🛡️ Security Hardening (`core/security.py`):** HTTPS-only **TLS 1.2+** with strict domain allowlist checked across every HTTP redirect hop, hard download size caps (2 MB JSON, 1 MB LRC, 15 MB image), **64 MP Pillow decompression-bomb guard** + format verification, symlink & path-traversal protection, and ASCII control-character sanitization. Zero `eval`, `exec`, `pickle`, `subprocess`, or embedded secret keys.
 - **🔬 Custom Tags & Tech / FLAC MD5 Inspector:** Editable raw key-value tag table (Vorbis comments, ID3 `TXXX`, MP4 freeform atoms) plus read-only codec, sample rate, bit depth, bitrate, duration, `PADDING` size, and **FLAC `STREAMINFO` MD5** checksum view.
@@ -35,6 +36,29 @@ This is an independent, **solo-created open-source project** built by [@Pokemona
 ## 📁 Repository Structure
 
 <details open>
+<summary><b>📦 <code>V1.0.1/</code></b> — Revert to Original buttons, WAV/AIFF chunk fix &amp; custom tag deletion (<code>v1.0.1</code>)</summary>
+
+<br />
+
+| File | Description |
+| :--- | :--- |
+| [`V1.0.1/app.py`](V1.0.1/app.py) | Main PySide6 glass UI, dual-panel LRC Studio, built-in `mm:ss.xxx` audio preview player, **Revert to Original** buttons in Metadata, Artwork &amp; Lyrics panels, `⚙` theme menu, Windows taskbar AppUserModelID &amp; frozen-EXE icon lookup |
+| [`V1.0.1/theme.py`](V1.0.1/theme.py) | 5 EQ Player-inspired themes (**Black Glass**, tuned **White Glass**, **Black Neon Green**, **Black Neon Orange**, **Low**), WCAG contrast-checked adaptive accents &amp; stylesheet builder |
+| [`V1.0.1/core/tagger.py`](V1.0.1/core/tagger.py) | Lossless, atomic `mutagen` tag reader/writer for FLAC, MP3, M4A/MP4/ALAC, OGG, Opus, WAV (`RIFF id3` chunk), AIFF (`IFF ID3` chunk), WV &amp; APE with FLAC `STREAMINFO` MD5 verification &amp; **Export As…** |
+| [`V1.0.1/core/lookup.py`](V1.0.1/core/lookup.py) | iTunes-first multi-source online fetcher for Track Details, Song/Album/Artist/Composer Artwork &amp; Synced/Plain Lyrics |
+| [`V1.0.1/core/lrc.py`](V1.0.1/core/lrc.py) | Standard &amp; Enhanced (A2) LRC parser (`.`/`:`/`,`/whole-sec/`hh:mm:ss.xx` + UTF-8 BOM), validator, baked offset shifter, header auto-filler &amp; timestamp stripper |
+| [`V1.0.1/core/parser.py`](V1.0.1/core/parser.py) | Industry-standard filename recognition parser (`Artist - Title`, `01 - Artist - Title`, `1-04. Artist - Title`, etc.) |
+| [`V1.0.1/core/security.py`](V1.0.1/core/security.py) | TLS 1.2+ context, HTTPS + host allowlist redirect guard, byte/pixel-bomb limits, symlink/path-traversal guards &amp; input sanitization |
+| [`V1.0.1/core/models.py`](V1.0.1/core/models.py) | Shared dataclasses (`TrackData`, `ArtworkData`, `TechInfo`) &amp; standard ID3/FLAC picture type mappings |
+| [`V1.0.1/tests/test_core.py`](V1.0.1/tests/test_core.py) | Automated unit tests for LRC parsing/shifting/validation, filename recognition &amp; security guards |
+| [`V1.0.1/requirements.txt`](V1.0.1/requirements.txt) | Python dependencies (`PySide6`, `mutagen`, `Pillow`) |
+| [`V1.0.1/version_info.txt`](V1.0.1/version_info.txt) | Windows EXE version metadata (`1.0.1.0`) |
+| [`V1.0.1/build_v1.ps1`](V1.0.1/build_v1.ps1) | Clean PyInstaller `--onedir --noupx` build script with `icon.ico` &amp; SHA-256 checksum output |
+| [`V1.0.1/icon.ico`](V1.0.1/icon.ico) / [`icon.png`](V1.0.1/icon.png) | Ultra-minimalist black squircle companion icon matching **EQ Player** *(put your local icon files here before building)* |
+
+</details>
+
+<details>
 <summary><b>📦 <code>V1.0.0/</code></b> — Initial modular lossless music tag &amp; LRC studio (<code>v1.0.0</code>)</summary>
 
 <br />
@@ -43,23 +67,51 @@ This is an independent, **solo-created open-source project** built by [@Pokemona
 | :--- | :--- |
 | [`V1.0.0/app.py`](V1.0.0/app.py) | Main PySide6 glass UI, dual-panel LRC Studio, built-in `mm:ss.xxx` audio preview player, `⚙` theme menu, Windows taskbar AppUserModelID &amp; frozen-EXE icon lookup |
 | [`V1.0.0/theme.py`](V1.0.0/theme.py) | 5 EQ Player-inspired themes (**Black Glass**, tuned **White Glass**, **Black Neon Green**, **Black Neon Orange**, **Low**), WCAG contrast-checked adaptive accents &amp; stylesheet builder |
-| [`V1.0.0/core/tagger.py`](V1.0.0/core/tagger.py) | Lossless, atomic `mutagen` tag reader/writer for FLAC, MP3, M4A/MP4/ALAC, OGG, Opus, WAV, AIFF, WV &amp; APE with FLAC `STREAMINFO` MD5 verification &amp; **Export As…** |
+| [`V1.0.0/core/tagger.py`](V1.0.0/core/tagger.py) | Lossless, atomic `mutagen` tag reader/writer with FLAC `STREAMINFO` MD5 verification &amp; **Export As…** |
 | [`V1.0.0/core/lookup.py`](V1.0.0/core/lookup.py) | iTunes-first multi-source online fetcher for Track Details, Song/Album/Artist/Composer Artwork &amp; Synced/Plain Lyrics |
-| [`V1.0.0/core/lrc.py`](V1.0.0/core/lrc.py) | Standard &amp; Enhanced (A2) LRC parser (`.`/`:`/`,`/whole-sec/`hh:mm:ss.xx` + UTF-8 BOM), validator, baked offset shifter, header auto-filler &amp; timestamp stripper |
-| [`V1.0.0/core/parser.py`](V1.0.0/core/parser.py) | Industry-standard filename recognition parser (`Artist - Title`, `01 - Artist - Title`, `1-04. Artist - Title`, etc.) |
-| [`V1.0.0/core/security.py`](V1.0.0/core/security.py) | TLS 1.2+ context, HTTPS + host allowlist redirect guard, byte/pixel-bomb limits, symlink/path-traversal guards &amp; input sanitization |
-| [`V1.0.0/core/models.py`](V1.0.0/core/models.py) | Shared dataclasses (`TrackData`, `ArtworkData`, `TechInfo`) &amp; standard ID3/FLAC picture type mappings |
+| [`V1.0.0/core/lrc.py`](V1.0.0/core/lrc.py) | Standard &amp; Enhanced (A2) LRC parser, validator, baked offset shifter, header auto-filler &amp; timestamp stripper |
+| [`V1.0.0/core/parser.py`](V1.0.0/core/parser.py) | Industry-standard filename recognition parser |
+| [`V1.0.0/core/security.py`](V1.0.0/core/security.py) | TLS 1.2+ context, HTTPS + host allowlist redirect guard, byte/pixel-bomb limits &amp; input sanitization |
+| [`V1.0.0/core/models.py`](V1.0.0/core/models.py) | Shared dataclasses (`TrackData`, `ArtworkData`, `TechInfo`) &amp; picture type mappings |
 | [`V1.0.0/tests/test_core.py`](V1.0.0/tests/test_core.py) | Automated unit tests for LRC parsing/shifting/validation, filename recognition &amp; security guards |
 | [`V1.0.0/requirements.txt`](V1.0.0/requirements.txt) | Python dependencies (`PySide6`, `mutagen`, `Pillow`) |
-| [`V1.0.0/version_info.txt`](V1.0.0/version_info.txt) | Windows executable metadata (`1.0.0.0`) |
-| [`V1.0.0/build_v1.ps1`](V1.0.0/build_v1.ps1) | Clean PyInstaller `--onedir --noupx` build script with `icon.ico`, `version_info.txt` &amp; SHA-256 checksum output |
-| `V1.0.0/icon.ico` / `icon.png` | Ultra-minimalist black squircle companion icon matching **EQ Player** *(download/include locally before building)* |
+| [`V1.0.0/version_info.txt`](V1.0.0/version_info.txt) | Windows EXE version metadata (`1.0.0.0`) |
+| [`V1.0.0/build_v1.ps1`](V1.0.0/build_v1.ps1) | Clean PyInstaller `--onedir --noupx` build script with `icon.ico` &amp; SHA-256 checksum output |
 
 </details>
 
 ---
 
 ## 📦 Versions
+
+### **v1.0.1 (`V1.0.1/`) — Revert to Original Controls & Container Safety Fixes**
+
+#### ✨ Added
+- **Revert to Original — Metadata / Tags Panel:** Restores all 21 tag fields, `Part of compilation`, and `Comment` back to the true embedded values loaded from the file (before any filename auto-parse), cancels pending `Fetch Details` requests, and resets the status pill to `Idle`.
+- **Revert to Original — Artwork Panel (`Song`, `Album`, `Artist`, `Composer`):** Restores the active artwork role back to the original embedded picture (or clears it if none was embedded), updates the cover-adaptive accent when reverting `Song`, and only cancels an in-flight fetch if it belongs to the tab being reverted.
+- **Revert to Original — Lyrics / LRC Studio Panel:** Restores both the Raw LRC editor and live Editable Timeline Rows back to the original embedded lyrics, cancels pending lyrics fetches, and restores badge & mode readout.
+- **In-Place Save Original Refresh:** Re-snapshots normalized tag values (no trailing `;`), artwork, lyrics, and header `Embedded:` summary after saving in place.
+
+#### 🐛 Fixed
+- **WAV / AIFF Header Preservation (`core/tagger.py`):** Switched `.wav` and `.aiff`/`.aif` tagging from raw `ID3().save()` (which overwrote `RIFF`/`FORM` at byte 0) to `mutagen.wave.WAVE` and `mutagen.aiff.AIFF` chunk-based ID3 tagging.
+- **Custom Tag Deletion (`core/tagger.py`):** Removed custom `----:com.apple.iTunes:` atoms (MP4/M4A/ALAC) and non-ReplayGain `TXXX` frames (ID3) are now properly deleted before rewriting.
+
+#### How to Install / Run v1.0.1
+- **Option 1 — Windows `.exe`:** Download from **[GitHub Releases (`V1.0.1`)](https://github.com/Pokemonarmy360/TagForge/releases/tag/V1.0.1)** *(no Python required)*.
+- **Option 2 — Run from Python Source:**
+  *(Keep all files inside `V1.0.1/` together in the same folder.)*
+```powershell
+python -m pip install -r V1.0.1/requirements.txt
+python V1.0.1/app.py
+```
+
+#### Build Windows Executable (Optional)
+```powershell
+cd V1.0.1
+.\build_v1.ps1
+```
+
+---
 
 ### **v1.0.0 (`V1.0.0/`) — Base Release: Lossless Tag Engine, Dual-Panel LRC Studio, Multi-Source Lookup & Glass UI**
 
