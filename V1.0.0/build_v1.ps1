@@ -1,15 +1,17 @@
 # Clean PyInstaller build script for TagForge (no UPX to reduce AV false positives)
 $ErrorActionPreference = "Stop"
 
-pyinstaller `
+python -m PyInstaller `
   --noconfirm `
   --onedir `
   --windowed `
   --noupx `
   --name "TagForge" `
   --icon "icon.ico" `
+  --version-file "version_info.txt" `
   --add-data "icon.ico;." `
   --add-data "icon.png;." `
+  --add-data "LICENSE;." `
   app.py
 
 Write-Host "Build complete: dist\TagForge\TagForge.exe" -ForegroundColor Green
