@@ -1,4 +1,4 @@
-<img width="1280" height="520" alt="tagforge_banner" src="https://github.com/user-attachments/assets/cd60e0d5-e914-485a-896e-0bd15a9fb017" />
+<img width="1280" height="520" alt="tagforge_banner" src="https://github.com/user-attachments/assets/15f5587c-4afa-40f0-a298-643c72515d5a" />
 
 # TagForge — Lossless Music Tag & LRC Studio
 
