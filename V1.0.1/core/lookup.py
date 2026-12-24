@@ -191,7 +191,7 @@ def _fetch_release_art_urls(artist: str, album: str, title: str, source: str) ->
         if not items:
             u2 = f"https://api.deezer.com/search/{kind_ep}?q={urllib.parse.quote(album.strip() or title.strip() or term)}&limit=5"
             data2 = _get_json(u2, _DEEZER_UA)
-            items = [it for it in (data2.get("data") or []) if isinstance(data2, dict) else []] if isinstance(data2, dict) else []
+            items = [it for it in (data2.get("data") or []) if isinstance(it, dict)] if isinstance(data2, dict) else []
         if norm_a:
             exact = [it for it in items if _norm((it.get("artist") or {}).get("name", "")) == norm_a]
             if exact:
