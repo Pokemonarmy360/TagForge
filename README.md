@@ -1,6 +1,5 @@
 <img width="1280" height="520" alt="tagforge_banner" src="https://github.com/user-attachments/assets/cd60e0d5-e914-485a-896e-0bd15a9fb017" />
 
-
 # TagForge — Lossless Music Tag & LRC Studio
 
 A lightweight, **zero-database Windows desktop music tag & synced LRC editor** built with **PySide6 (Qt6)**, **`mutagen`**, and **`Pillow`** — designed as the official companion tag editor for **[EQ Player](https://github.com/Pokemonarmy360/EQ-Player)**. Edit metadata, multi-role artwork (**Song, Album, Artist, Composer**), custom raw tags, and **millisecond-precise synced `.lrc` lyrics** across **FLAC, MP3, M4A/MP4/ALAC, OGG Vorbis, Opus, WAV, AIFF, WavPack, and APE** without ever decoding or re-encoding your audio stream.
