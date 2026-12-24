@@ -1,0 +1,1 @@
+"""Core modules for the lightweight Python Music Tag & LRC Editor."""
